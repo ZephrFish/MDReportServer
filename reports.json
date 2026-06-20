@@ -1,0 +1,14 @@
+[
+  {
+    "id": "example-finding",
+    "label": "Example - Reflected XSS in /search (CWE-79) - demo report",
+    "path": "example-finding/report.md",
+    "pocs": [
+      {
+        "filename": "example_poc.py",
+        "path": "example-finding/example_poc.py",
+        "desc": "Standalone demo PoC (stdlib only). Replace with your own."
+      }
+    ]
+  }
+]

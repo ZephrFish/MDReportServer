@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Byte-compile (syntax check)
+        run: python -m py_compile report_server.py add_report.py
+
+      - name: Smoke test the server
+        run: |
+          PORT=18337 HOST=127.0.0.1 python report_server.py &
+          SRV=$!
+          # wait for the port to come up (up to ~10s), then probe it
+          for i in $(seq 1 20); do
+            if curl -fsS -o page.html "http://127.0.0.1:18337/"; then
+              break
+            fi
+            sleep 0.5
+          done
+          kill "$SRV" 2>/dev/null || true
+          grep -q "Markdown Report Server" page.html
+          echo "Smoke test passed: server served the viewer."
+
+      - name: Validate reports.json is well-formed JSON
+        run: python -c "import json; json.load(open('reports.json'))"

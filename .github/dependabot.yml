@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Keep the GitHub Actions used by our workflows up to date.
+  # (The app itself is pure Python stdlib, so there is no pip manifest to track.)
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+    commit-message:
+      prefix: ci

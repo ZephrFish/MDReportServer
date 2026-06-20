@@ -1,0 +1,18 @@
+# Don't accidentally commit report content/manifests under data/ (real reports).
+data/**/*.md
+data/**/*.json
+# ...but keep the shipped example so the app demos out of the box.
+!data/example-finding/
+!data/example-finding/report.md
+
+# Private / out-of-tree report sets and local manifests.
+data/private/
+data/*.local/
+*.local.json
+reports.local.json
+
+# Python / OS noise
+__pycache__/
+*.pyc
+.DS_Store
+*.swp
