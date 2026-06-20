@@ -7,6 +7,9 @@
 
 Write your reports in Markdown, drop them in `data/`, and get a clean themed viewer with one-click **Copy All** and per-report **attachment downloads**. No framework, no build step, no `pip install` - just Python's standard library.
 
+<img width="1264" height="717" alt="image" src="https://github.com/user-attachments/assets/5f415180-35b9-42fa-b784-5cc1718ede6a" />
+
+
 ## Quickstart
 
 ```bash
@@ -26,21 +29,6 @@ Open <http://localhost:1337/>. The bundled `example-finding` shows the layout. T
 - **Attachments** - per-report files served as downloads.
 - **Live reload** - `reports.json` is re-read on every request; add/edit reports without a restart.
 - **Zero dependencies** - pure Python stdlib, single file.
-
-## Project structure
-
-```
-MDReportServer/
-├── report_server.py     # the whole app (stdlib only)
-├── add_report.py        # helper: wire a .md (+ attachments) into data/ + reports.json
-├── reports.json         # manifest: which reports + attachments to serve
-├── data/                # report markdown + attachments (paths in reports.json resolve here)
-│   └── example-finding/
-│       ├── report.md
-│       └── example_poc.py
-├── README.md
-└── .gitignore           # keeps private content (data/private/, *.local) out of git
-```
 
 ## Configuration
 
