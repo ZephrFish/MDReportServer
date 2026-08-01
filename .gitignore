@@ -16,3 +16,8 @@ __pycache__/
 *.pyc
 .DS_Store
 *.swp
+
+# Belt and braces: nothing under data/ is ever committed. The rules above only
+# caught .md and .json, which let PoC scripts (.py, .sh, binaries) through.
+# This rule is last so it wins over the example-finding negations above.
+data/**
